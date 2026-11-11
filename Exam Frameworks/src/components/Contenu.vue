@@ -3,8 +3,9 @@ import { useRouter } from 'vue-router'
 import { ref } from 'vue'
 const router = useRouter()
 import film from '../fiche.json'
-function goToFilm (){
-    router.push("Films");
+function goToFilm (films){
+    router.push("/films/" + films.id);
+    console.log(films.id);
 }
 
 const actifGenre = ref('');
@@ -33,7 +34,7 @@ function changeGenre(genre) {
     <div></div> <!-- Mettre le top 5 dans le div -->
     <h2>Autres films</h2>
     <ul>
-        <li v-for="films in film" @click="goToFilm">
+        <li v-for="films in film" :key="films" @click="goToFilm(films)">
             <img v-bind:src="films.image">
             <p>{{ films.nom }}</p>
             <p v-for="genre in films.genre" :key="genre">{{ genre }}</p>
