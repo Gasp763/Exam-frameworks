@@ -22,6 +22,17 @@ defineProps({
                 <span>Date de sortie: {{ films.date }}</span>
                 <span>Date de sortie: {{ films.réalisateur }}</span>
             </div>
+            <div>
+                <span> {{ films.résumé }} </span>
+            </div>
         </div>
     </div>
 </template>
+
+<style scoped>
+    img {
+    width: 174px;
+    height: 300px;
+    object-fit: cover;
+}
+</style>

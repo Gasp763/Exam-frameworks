@@ -49,7 +49,7 @@ p {
 
 img {
     width: 174px;
-    height: auto;
+    height: 300px;
     object-fit: cover;
 }
 
@@ -62,4 +62,6 @@ ul {
 li{
     cursor: pointer;
 }
+
+
 </style>
