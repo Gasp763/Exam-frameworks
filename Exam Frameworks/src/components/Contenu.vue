@@ -3,23 +3,30 @@ import { useRouter } from 'vue-router'
 import { ref } from 'vue'
 const router = useRouter()
 import film from '../fiche.json'
+
 function goToFilm (films){
     router.push("/films/" + films.id);
     console.log(films.id);
 }
 
-const actifGenre = ref('');
+const actifGenre = ref('')
 
 function changeGenre(genre) {
-    actifGenre.value = genre;
+    if (actifGenre.value === genre){
+        actifGenre.value = '';
+    } else {
+        actifGenre.value = genre;
+    }
+    console.log(actifGenre.value);
 }
+
 </script>
 
 <template>
     <div v-if="$route.path !== '/films'">
         <div>
             <span>Filtres:</span>
-            <ul>
+            <ul >
                 <li @click="changeGenre('Action')">Action</li>
                 <li @click="changeGenre('Animation')">Animation</li>
                 <li @click="changeGenre('Science-Fiction')">Science-Fiction</li>
@@ -30,14 +37,16 @@ function changeGenre(genre) {
             </ul>
         </div>
     </div>
-    <h2>Top 5 de la semaine</h2>
-    <div></div> <!-- Mettre le top 5 dans le div -->
-    <h2>Autres films</h2>
+    <!--<h2>Top 5 de la semaine</h2>-->
+    <!--<div></div>  Mettre le top 5 dans le div -->
+    <h2>Films</h2>
     <ul>
         <li v-for="films in film" :key="films" @click="goToFilm(films)">
-            <img v-bind:src="films.image">
-            <div class="divFilm" > <p class="filmName" >{{ films.nom }}</p> </div>
-            <p v-for="genre in films.genre" :key="genre">{{ genre }}</p>
+            <div v-if="actifGenre === '' || films.genre[0] === actifGenre || films.genre[1] === actifGenre">
+                <img v-bind:src="films.image">
+                <div class="divFilm"> <p class="filmName" >{{ films.nom }}</p> </div>
+                <p v-for="genre in films.genre" :key="genre">{{ genre }}</p>
+            </div>
         </li>
     </ul>
 </template>
