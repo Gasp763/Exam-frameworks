@@ -23,9 +23,10 @@ function changeGenre(genre) {
 </script>
 
 <template>
-    <div v-if="$route.path !== '/films'">
-        <div>
-            <span>Filtres:</span>
+    <div class="body">
+        <div v-if="$route.path !== '/films'">
+        <div class="divFiltre">
+            <span class="filtre">Filtres:</span>
             <ul>
                 <li @click="changeGenre('Action')">Action</li>
                 <li @click="changeGenre('Animation')">Animation</li>
@@ -39,22 +40,64 @@ function changeGenre(genre) {
     </div>
     <!--<h2>Top 5 de la semaine</h2>-->
     <!--<div></div>  Mettre le top 5 dans le div -->
-    <h2>Films</h2>
-    <ul>
+    <h2>Catalogue des films:</h2>
+    <ul class="divUl">
         <li v-for="films in film" :key="films" @click="goToFilm(films)">
-            <div v-if="actifGenre === '' || films.genre[0] === actifGenre || films.genre[1] === actifGenre">
+            <div class="divImg" v-if="actifGenre === '' || films.genre[0] === actifGenre || films.genre[1] === actifGenre">
                 <img v-bind:src="films.image">
                 <div class="divFilm"> <p class="filmName" >{{ films.nom }}</p> </div>
-                <p v-for="genre in films.genre" :key="genre">{{ genre }}</p>
+                <div class="genre"><p v-for="genre in films.genre" :key="genre">{{ genre }}</p></div>
             </div>
         </li>
     </ul>
+    </div>
 </template>
 
 <style scoped>
 
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Bowlby+One&display=swap');
+
+:global(body){
+    background-color: rgb(19, 19, 19);
+}
+.body {
+    margin-top: 10px;
+    margin-left: 30px;
+    margin-right: 30px;
+    color: rgb(224, 224, 224);
+}
+.divUl {
+    display: flex;
+    justify-content: space-between;
+}
+.divFilm {
+    display: flex;
+    justify-content: center;
+}
+
 .filmName {
     font-size: 20px;
+    margin-top: 10px;
+    font-family: 'albert sans';
+    font-weight: 600;
+}
+
+.divFiltre{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.filtre{
+    margin-right: 20px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.genre{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: -25px;
 }
 
 p {
@@ -65,6 +108,8 @@ img {
     width: 174px;
     height: 300px;
     object-fit: cover;
+    border: solid 2px white;
+    border-radius: 10px;
 }
 
 ul {
@@ -72,9 +117,16 @@ ul {
     padding: 0;
     display: flex;
     gap: 35px;
+    flex-wrap: wrap;
 }
 li{
     cursor: pointer;
+    box-sizing: border-box;
+}
+
+h2{
+    margin-top: 80px;
+    margin-bottom: 40px;
 }
 
 
