@@ -31,16 +31,16 @@ function changeGenre(genre) {
             </ul>
         </div>
     </div>
-    <!-- <h2>Top 5 de la semaine</h2>
-    <div></div> Mettre le top 5 dans le div -->
+    <!--<h2>Top 5 de la semaine</h2>-->
+    <!--<div></div>  Mettre le top 5 dans le div -->
     <h2>Catalogue des films:</h2>
     <ul class="divUl">
         <li v-for="films in film" :key="films" @click="goToFilm(films)">
-            <div class="divImg"> 
-                <img v-bind:src="films.image"> 
-                <div class="divFilm" > <p class="filmName" >{{ films.nom }}</p> </div>
+            <div class="divImg" v-if="actifGenre === '' || films.genre[0] === actifGenre || films.genre[1] === actifGenre">
+                <img v-bind:src="films.image">
+                <div class="divFilm"> <p class="filmName" >{{ films.nom }}</p> </div>
+                <div class="genre"><p v-for="genre in films.genre" :key="genre">{{ genre }}</p></div>
             </div>
-            <div class="genre"><p v-for="genre in films.genre" :key="genre">{{ genre }}</p></div>
         </li>
     </ul>
     </div>
