@@ -26,7 +26,7 @@ function changeGenre(genre) {
     <div v-if="$route.path !== '/films'">
         <div>
             <span>Filtres:</span>
-            <ul >
+            <ul>
                 <li @click="changeGenre('Action')">Action</li>
                 <li @click="changeGenre('Animation')">Animation</li>
                 <li @click="changeGenre('Science-Fiction')">Science-Fiction</li>
