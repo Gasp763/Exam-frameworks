@@ -110,9 +110,11 @@ ul {
     padding: 0;
     display: flex;
     gap: 35px;
+    flex-wrap: wrap;
 }
 li{
     cursor: pointer;
+    box-sizing: border-box;
 }
 
 h2{
