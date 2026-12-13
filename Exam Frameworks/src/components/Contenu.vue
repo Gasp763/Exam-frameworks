@@ -36,13 +36,18 @@ function changeGenre(genre) {
     <ul>
         <li v-for="films in film" :key="films" @click="goToFilm(films)">
             <img v-bind:src="films.image">
-            <p>{{ films.nom }}</p>
+            <div class="divFilm" > <p class="filmName" >{{ films.nom }}</p> </div>
             <p v-for="genre in films.genre" :key="genre">{{ genre }}</p>
         </li>
     </ul>
 </template>
 
 <style scoped>
+
+.filmName {
+    font-size: 20px;
+}
+
 p {
     max-width: 20ch;
 }
