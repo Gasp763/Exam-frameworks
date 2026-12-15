@@ -40,7 +40,7 @@ function changeGenre(genre) {
     <!--<h2>Top 5 de la semaine</h2>-->
     <!--<div></div>  Mettre le top 5 dans le div -->
     <h2>Catalogue des films:</h2>
-    <ul class="divUl">
+    <ul class="divUl" :class="{actifUl : actifGenre !==''}">
         <li v-for="films in film" :key="films" @click="goToFilm(films)">
             <div class="divImg" v-if="actifGenre === '' || films.genre[0] === actifGenre || films.genre[1] === actifGenre">
                 <img v-bind:src="films.image">
@@ -73,11 +73,12 @@ function changeGenre(genre) {
 .divUl {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 50px;
+    justify-content: center;
     padding: 20px;
 }
-
+.actifUl{
+    justify-content: flex-start;
+}
 .divUl li:empty {
     display: none;
 }
