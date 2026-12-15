@@ -29,7 +29,7 @@ function changeGenre(genre) {
             <ul>
                 <li @click="changeGenre('Action')" :class="{actif : actifGenre === 'Action'}">Action</li>
                 <li @click="changeGenre('Animation')" :class="{actif : actifGenre === 'Animation'}">Animation</li>
-                <li @click="changeGenre('Science-Fiction')" :class="{actif : actifGenre === 'Science-Fiction'}">Science-Fiction</li>
+                <li @click="changeGenre('Science-fiction')" :class="{actif : actifGenre === 'Science-fiction'}">Science-Fiction</li>
                 <li @click="changeGenre('Comédie')" :class="{actif : actifGenre === 'Comédie'}">Comédie</li>
                 <li @click="changeGenre('Horreur')" :class="{actif : actifGenre === 'Horreur'}">Horreur</li>
                 <li @click="changeGenre('Romance')" :class="{actif : actifGenre === 'Romance'}">Romance</li>
@@ -72,7 +72,14 @@ function changeGenre(genre) {
 }
 .divUl {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 50px;
+    padding: 20px;
+}
+
+.divUl li:empty {
+    display: none;
 }
 .divFilm {
     display: flex;
@@ -109,8 +116,8 @@ p {
 }
 
 img {
-    width: 174px;
-    height: 300px;
+    width: 204px;
+    height: 330px;
     object-fit: cover;
     border: solid 2px white;
     border-radius: 10px;

@@ -1,7 +1,7 @@
 [
     {
         "nom": "Spider-man 1",
-        "genre": ["Action", "Science-Fiction"],
+        "genre": ["Action", "Science-fiction"],
         "image": "/src/images/spiderman.webp",
         "résumé": "Peter Parker est un adolescent discret qui vit à New York avec son oncle Ben et sa tante May depuis la mort de ses parents. Lors d'une visite scientifique, il est mordu par une araignée génétiquement modifiée et développe soudainement des capacités extraordinaires : une force surhumaine, une agilité impressionnante et la possibilité de s'accrocher aux murs. Après avoir vécu un drame personnel, Peter comprend qu'il doit utiliser ses pouvoirs pour protéger les innocents. Il devient alors Spider-Man et commence à combattre les criminels de la ville. Mais il doit également faire face au Bouffon Vert, un mystérieux ennemi qui menace les habitants de New York et ses proches.",
         "durée": "121 min",
@@ -34,7 +34,7 @@
       },
       {
         "nom": "Star wars 1",
-        "genre": ["Action", "Science-Fiction"],
+        "genre": ["Action", "Science-fiction"],
         "image": "/src/images/starwars.webp",
         "résumé": "Dans une galaxie lointaine, la Fédération du Commerce impose un blocus à la planète Naboo et menace de prendre le contrôle de son territoire. Deux chevaliers Jedi, Qui-Gon Jinn et Obi-Wan Kenobi, sont envoyés pour résoudre la crise, mais leur mission les conduit à accompagner la reine Padmé Amidala dans sa fuite. Leur voyage les mène sur la planète désertique Tatooine, où ils rencontrent Anakin Skywalker, un jeune esclave passionné de course de modules et doté d'une puissance exceptionnelle dans la Force. Qui-Gon découvre en lui un potentiel extraordinaire et souhaite le former pour devenir Jedi. Pendant ce temps, une menace ancienne et mystérieuse commence à se manifester dans la galaxie.",
         "durée": "136 min.",
