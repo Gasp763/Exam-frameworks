@@ -11,7 +11,12 @@ function goToFilm (films){
 const actifGenre = ref('');
 
 function changeGenre(genre) {
-    actifGenre.value = genre;
+    if (actifGenre.value === genre){
+        actifGenre.value = '';
+    } else {
+        actifGenre.value = genre;
+    }
+    console.log(actifGenre.value);
 }
 </script>
 
