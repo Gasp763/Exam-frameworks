@@ -3,16 +3,23 @@ import { useRouter } from 'vue-router'
 import { ref } from 'vue'
 const router = useRouter()
 import film from '../fiche.json'
+
 function goToFilm (films){
     router.push("/films/" + films.id);
     console.log(films.id);
 }
 
-const actifGenre = ref('');
+const actifGenre = ref('')
 
 function changeGenre(genre) {
-    actifGenre.value = genre;
+    if (actifGenre.value === genre){
+        actifGenre.value = '';
+    } else {
+        actifGenre.value = genre;
+    }
+    console.log(actifGenre.value);
 }
+
 </script>
 
 <template>
