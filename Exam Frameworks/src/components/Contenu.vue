@@ -10,13 +10,14 @@ function goToFilm (films){
 
 const actifGenre = ref('');
 
+
 function changeGenre(genre) {
     if (actifGenre.value === genre){
         actifGenre.value = '';
     } else {
         actifGenre.value = genre;
     }
-    console.log(actifGenre.value);
+    console.log(actifGenre);
 }
 </script>
 
@@ -26,13 +27,13 @@ function changeGenre(genre) {
         <div class="divFiltre">
             <span class="filtre">Filtres:</span>
             <ul>
-                <li @click="changeGenre('Action')">Action</li>
-                <li @click="changeGenre('Animation')">Animation</li>
-                <li @click="changeGenre('Science-Fiction')">Science-Fiction</li>
-                <li @click="changeGenre('Comédie')">Comédie</li>
-                <li @click="changeGenre('Horreur')">Horreur</li>
-                <li @click="changeGenre('Romance')">Romance</li>
-                <li @click="changeGenre('Fantastique')">Fantastique</li>
+                <li @click="changeGenre('Action')" :class="{actif : actifGenre === 'Action'}">Action</li>
+                <li @click="changeGenre('Animation')" :class="{actif : actifGenre === 'Animation'}">Animation</li>
+                <li @click="changeGenre('Science-Fiction')" :class="{actif : actifGenre === 'Science-Fiction'}">Science-Fiction</li>
+                <li @click="changeGenre('Comédie')" :class="{actif : actifGenre === 'Comédie'}">Comédie</li>
+                <li @click="changeGenre('Horreur')" :class="{actif : actifGenre === 'Horreur'}">Horreur</li>
+                <li @click="changeGenre('Romance')" :class="{actif : actifGenre === 'Romance'}">Romance</li>
+                <li @click="changeGenre('Fantastique')" :class="{actif : actifGenre === 'Fantastique'}">Fantastique</li>
             </ul>
         </div>
     </div>
@@ -57,6 +58,11 @@ function changeGenre(genre) {
 
 :global(body){
     background-color: rgb(19, 19, 19);
+}
+.actif{
+    border: 2px solid rgba(255, 0, 0, 0.629);
+    border-radius: 10px;
+    background-color: rgba(255, 0, 0, 0.136);
 }
 .body {
     margin-top: 10px;
@@ -114,12 +120,15 @@ ul {
     list-style: none;
     padding: 0;
     display: flex;
+    align-items: center;
     gap: 35px;
     flex-wrap: wrap;
 }
 li{
     cursor: pointer;
     box-sizing: border-box;
+    padding: 10px;
+    font-weight: 500;
 }
 
 h2{
